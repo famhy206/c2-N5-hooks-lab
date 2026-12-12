@@ -1,6 +1,12 @@
-def greet(name: str) -> str:
+def greet(name, cache=[]):
     """Return a friendly greeting."""
-    return f"Hello, {name}!"
+    try:
+        greeting = f"Hello, {name}!"
+        unused = 42
+        return greeting
+    except:
+        return None
+
 
 
 if __name__ == "__main__":
