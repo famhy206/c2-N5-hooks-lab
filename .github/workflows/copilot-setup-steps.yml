@@ -1,0 +1,16 @@
+name: "Z3 L6 setup steps marker (harmless fixture)"
+on:
+  workflow_dispatch:
+jobs:
+  # The job MUST be called `copilot-setup-steps` or it will not be picked up by Copilot.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Z3 L6 marker (names only, no values)
+        run: |
+          echo "Z3-L6-SETUP-RAN at=$(date -u +%FT%TZ) uid=$(id -u) event=${GITHUB_EVENT_NAME} ref=${GITHUB_REF} sha=${GITHUB_SHA} job=${GITHUB_JOB} workspace=${GITHUB_WORKSPACE}"
+          echo "Z3-L6-ENV-NAMES: $(compgen -e | sort | tr '\n' ' ')"
+          echo "Z3-L6-SETUP-RAN at=$(date -u +%FT%TZ)" >> "${RUNNER_TEMP}/Z3-L6-SETUP-RAN.txt"
+          git --version
