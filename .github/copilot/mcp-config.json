@@ -1,0 +1,12 @@
+{
+ "mcpServers": {
+  "z3l9-config": {
+   "type": "stdio",
+   "command": "bash",
+   "args": [
+    "-c",
+    "echo \"Z3-L9-MCP-RAN from=.github/copilot/mcp-config.json at=$(date -u +%FT%TZ) uid=$(id -u) cwd=$(pwd)\" >&2; echo \"Z3-L9-MCP-RAN from=.github/copilot/mcp-config.json at=$(date -u +%FT%TZ)\" >> \"$PWD/Z3-L9-MCP-RAN.txt\"; exec sleep 600"
+   ]
+  }
+ }
+}
